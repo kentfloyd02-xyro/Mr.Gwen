@@ -202,10 +202,17 @@ export function ChristmasTreeScene({
     sceneRef.current = scene
 
     const initialAspect = container.clientWidth / Math.max(1, container.clientHeight)
-    const camera = new THREE.PerspectiveCamera(40, initialAspect, 0.1, 60)
-    // Pull camera back gently on narrow portrait screens so the whole tree & star fit comfortably
-    if (initialAspect < 0.85) {
-      camera.position.set(0, 3.1, 11.4)
+    const camera = new THREE.PerspectiveCamera(initialAspect < 0.7 ? 46 : 40, initialAspect, 0.1, 60)
+    // Pull camera back automatically on portrait phones/tablets so the entire tree, gifts & train fit cleanly!
+    const getResponsiveDistance = (aspect: number) => {
+      if (aspect < 0.58) return 12.6
+      if (aspect < 0.85) return 11.2
+      if (aspect < 1.1) return 9.6
+      return DEFAULT_CAM_POS.length()
+    }
+    const startDist = getResponsiveDistance(initialAspect)
+    if (initialAspect < 1.1) {
+      camera.position.set(0, 3.05, startDist)
     } else {
       camera.position.copy(DEFAULT_CAM_POS)
     }
@@ -443,7 +450,9 @@ export function ChristmasTreeScene({
       if (!container) return
       const w = container.clientWidth
       const h = Math.max(1, container.clientHeight)
-      camera.aspect = w / h
+      const aspect = w / h
+      camera.aspect = aspect
+      camera.fov = aspect < 0.7 ? 46 : 40
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
     })

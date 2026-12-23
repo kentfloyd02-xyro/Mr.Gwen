@@ -1,4 +1,4 @@
-import { Camera, Heart, Moon, Sparkles, Sun, Volume2, VolumeX } from 'lucide-react'
+import { Camera, Gift, Heart, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
 import { LIGHTING_OPTIONS } from '../../data/catalog'
 import type { LightingMode, ThemeMode } from '../../types/tree'
 import { GlassPanel } from '../ui/GlassPanel'
@@ -28,7 +28,7 @@ export function TopHeader({
   const lightMeta = LIGHTING_OPTIONS.find((opt) => opt.id === lighting) ?? LIGHTING_OPTIONS[0]
 
   return (
-    <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 flex items-center justify-end gap-2 px-3 pt-3 sm:px-6 sm:pt-4">
+    <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 flex items-center justify-end gap-2 px-2.5 pt-[max(0.75rem,env(safe-area-inset-top))] sm:px-6 sm:pt-4">
       <GlassPanel className="pointer-events-auto flex items-center gap-1 rounded-full p-1 sm:gap-1.5 sm:p-1.5">
         <button
           type="button"
@@ -41,7 +41,7 @@ export function TopHeader({
             className="h-2 w-2 rounded-full ring-2 ring-white/15"
             style={{ backgroundColor: lightMeta.dot }}
           />
-          <Sparkles className="hidden h-3.5 w-3.5 sm:block" />
+          <Gift className="hidden h-3.5 w-3.5 sm:block" />
           <span className="hidden md:inline">{lightMeta.label}</span>
         </button>
 

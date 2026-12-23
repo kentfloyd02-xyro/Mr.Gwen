@@ -205,7 +205,7 @@ export function HeartIntroGate({ onUnlock }: HeartIntroGateProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-[#050507] transition-opacity duration-500 ${
+      className={`fixed inset-0 z-50 flex h-[100svh] items-center justify-center overflow-hidden bg-[#050507] p-3 transition-opacity duration-500 ${
         unlocking ? 'pointer-events-none opacity-0' : 'opacity-100'
       }`}
       role="dialog"
@@ -217,7 +217,7 @@ export function HeartIntroGate({ onUnlock }: HeartIntroGateProps) {
 
       {/* Glass PIN card revealed smoothly AFTER the heart finishes drawing */}
       <div
-        className={`relative z-10 mx-4 w-full max-w-[300px] transition-all duration-700 ${
+        className={`relative z-10 w-full max-w-[min(300px,92vw)] transition-all duration-700 ${
           heartDone
             ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
             : 'pointer-events-none translate-y-4 scale-95 opacity-0'
@@ -233,10 +233,10 @@ export function HeartIntroGate({ onUnlock }: HeartIntroGateProps) {
           </div>
 
           <h1 className="font-serif text-lg font-medium text-[#fff4f5]">
-            Para lang sa&apos;yo
+            TO: Ms.Gwen
           </h1>
           <p className="mt-1 text-xs text-[#d6b7ba]">
-            Enter our special date
+            HINT: COURTING
           </p>
 
           {/* 4-digit PIN dots */}

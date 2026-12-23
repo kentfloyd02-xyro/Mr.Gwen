@@ -38,7 +38,7 @@ import type {
 } from './types/tree'
 import { createSamplePhotos } from './utils/samplePhotos'
 
-const STORAGE_KEY = 'evergreen-christmas-tree-v8'
+const STORAGE_KEY = 'evergreen-christmas-tree-v9'
 
 function createInitialAppState(): AppState {
   const samplePhotos = createSamplePhotos()
@@ -66,6 +66,13 @@ export default function App() {
     STORAGE_KEY,
     createInitialAppState,
   )
+  // Guarantee all 43 bundled memories appear even if an older saved state had an empty tray
+  useEffect(() => {
+    setState((prev) => {
+      if (prev.photos && prev.photos.length > 0) return prev
+      return { ...prev, photos: createSamplePhotos() }
+    })
+  }, [setState])
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [songPlaying, setSongPlaying] = useState(false)
 

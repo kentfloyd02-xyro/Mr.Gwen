@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent } from 'react'
-import { Check, ImagePlus, Sparkles, Trash2, Upload, X } from 'lucide-react'
+import { Check, Gift, ImagePlus, Trash2, Upload, X } from 'lucide-react'
 import {
   GIFT_THEME_OPTIONS,
   LIGHT_ANIMATION_OPTIONS,
@@ -157,9 +157,9 @@ export function DecoratorDrawer({
   return (
     <aside
       aria-label={mode === 'ornament' ? 'Ornament decorator panel' : 'Photo hanging panel'}
-      className="pointer-events-auto fixed right-3 bottom-32 left-3 z-20 max-h-[44vh] sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 sm:max-h-[calc(100vh-11rem)]"
+      className="pointer-events-auto fixed right-2 bottom-[148px] left-2 z-20 max-h-[42svh] sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 sm:max-h-[calc(100svh-11rem)]"
     >
-      <GlassPanel className="subtle-scroll flex max-h-[44vh] flex-col overflow-y-auto rounded-3xl p-4 sm:max-h-[calc(100vh-11rem)]">
+      <GlassPanel className="subtle-scroll flex max-h-[42svh] flex-col overflow-y-auto rounded-3xl p-3.5 sm:max-h-[calc(100svh-11rem)] sm:p-4">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div>
             <h2 className="font-serif text-base font-medium text-[var(--fg)]">
@@ -563,7 +563,7 @@ export function DecoratorDrawer({
               disabled={photos.length === 0}
               className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-[var(--primary)] px-3 py-2 text-xs font-semibold text-[var(--primary-fg)] transition-all hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <Sparkles className="h-3.5 w-3.5" />
+              <Gift className="h-3.5 w-3.5" />
               <span>Auto Decor Photos ({selectedSize === 'sm' ? 'Small' : 'Medium'})</span>
             </button>
 

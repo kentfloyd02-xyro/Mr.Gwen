@@ -382,7 +382,7 @@ export function PixelBouquetSection({
       id="pixel-bouquet"
       ref={sectionRef}
       aria-label="High-definition particle flower bouquet"
-      className="relative h-screen w-full overflow-hidden bg-[#08110d]"
+      className="relative h-[100svh] w-full overflow-hidden bg-[#08110d]"
     >
       <canvas
         ref={canvasRef}
@@ -391,7 +391,7 @@ export function PixelBouquetSection({
       />
 
       <div
-        className={`absolute right-0 bottom-5 left-0 flex justify-center px-4 transition-all duration-500 ${
+        className={`absolute right-0 bottom-[max(1rem,env(safe-area-inset-bottom))] left-0 flex justify-center px-3 transition-all duration-500 ${
           isComplete ? 'opacity-100' : 'opacity-75'
         }`}
       >
