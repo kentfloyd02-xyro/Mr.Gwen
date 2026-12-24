@@ -440,11 +440,49 @@ export function ChristmasTreeScene({
       camera.position.copy(controls.target).add(offset)
     }
 
+    // Native two-finger pinch-to-zoom on mobile/tablets (does not trap single-finger scroll/orbit)
+    let pinchStartDist = 0
+    let pinchStartRadius = 0
+    const getTouchDist = (t1: Touch, t2: Touch) =>
+      Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY)
+
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length === 2) {
+        camGoalRef.current = null
+        controls.enabled = false
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1])
+        pinchStartRadius = camera.position.distanceTo(controls.target)
+      }
+    }
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault()
+        const dist = getTouchDist(e.touches[0], e.touches[1])
+        const scale = pinchStartDist / Math.max(10, dist)
+        const nextLen = THREE.MathUtils.clamp(pinchStartRadius * scale, MIN_DIST, MAX_DIST)
+        const offset = camera.position.clone().sub(controls.target)
+        offset.setLength(nextLen)
+        camera.position.copy(controls.target).add(offset)
+      }
+    }
+
+    const handleTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        pinchStartDist = 0
+        controls.enabled = true
+      }
+    }
+
     renderer.domElement.addEventListener('pointerdown', handlePointerDown)
     renderer.domElement.addEventListener('pointermove', handlePointerMove)
     renderer.domElement.addEventListener('pointerleave', handlePointerLeave)
     renderer.domElement.addEventListener('pointerup', handlePointerUp)
     renderer.domElement.addEventListener('wheel', handleWheel, { passive: false })
+    renderer.domElement.addEventListener('touchstart', handleTouchStart, { passive: true })
+    renderer.domElement.addEventListener('touchmove', handleTouchMove, { passive: false })
+    renderer.domElement.addEventListener('touchend', handleTouchEnd, { passive: true })
+    renderer.domElement.addEventListener('touchcancel', handleTouchEnd, { passive: true })
 
     const resizeObserver = new ResizeObserver(() => {
       if (!container) return
@@ -608,6 +646,10 @@ export function ChristmasTreeScene({
       renderer.domElement.removeEventListener('pointerleave', handlePointerLeave)
       renderer.domElement.removeEventListener('pointerup', handlePointerUp)
       renderer.domElement.removeEventListener('wheel', handleWheel)
+      renderer.domElement.removeEventListener('touchstart', handleTouchStart)
+      renderer.domElement.removeEventListener('touchmove', handleTouchMove)
+      renderer.domElement.removeEventListener('touchend', handleTouchEnd)
+      renderer.domElement.removeEventListener('touchcancel', handleTouchEnd)
       // Clear cached decoration mesh map so React StrictMode remounts re-populate cleanly
       meshesMapRef.current.clear()
       controls.dispose()

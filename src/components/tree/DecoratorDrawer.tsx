@@ -157,9 +157,9 @@ export function DecoratorDrawer({
   return (
     <aside
       aria-label={mode === 'ornament' ? 'Ornament decorator panel' : 'Photo hanging panel'}
-      className="pointer-events-auto fixed right-2 bottom-[148px] left-2 z-20 max-h-[42svh] sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 sm:max-h-[calc(100svh-11rem)]"
+      className="pointer-events-auto absolute right-2 bottom-[164px] left-2 z-30 max-h-[38svh] sm:top-20 sm:right-6 sm:bottom-auto sm:left-auto sm:w-80 sm:max-h-[calc(100svh-11rem)]"
     >
-      <GlassPanel className="subtle-scroll flex max-h-[42svh] flex-col overflow-y-auto rounded-3xl p-3.5 sm:max-h-[calc(100svh-11rem)] sm:p-4">
+      <GlassPanel className="subtle-scroll flex max-h-[38svh] flex-col overflow-y-auto rounded-3xl p-3.5 sm:max-h-[calc(100svh-11rem)] sm:p-4">
         <div className="mb-3 flex items-start justify-between gap-2">
           <div>
             <h2 className="font-serif text-base font-medium text-[var(--fg)]">
